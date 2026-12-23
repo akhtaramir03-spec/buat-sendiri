@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2563eb" />
+  <title>NotaKu PWA</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Bar Sisi: Senarai Nota -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h1>NotaKu</h1>
+        <button id="btn-install" class="btn-secondary hidden">Pasang</button>
+      </div>
+
+      <button id="btn-new-note" class="btn-primary">+ Nota Baharu</button>
+
+      <input
+        type="search"
+        id="search-input"
+        placeholder="Cari tajuk atau isi nota..."
+      />
+
+      <div id="notes-list" class="notes-list"></div>
+    </aside>
+
+    <!-- Ruang Utama: Editor Nota -->
+    <main class="editor-container">
+      <div id="empty-state" class="empty-state">
+        <p>Pilih nota dari senarai atau klik <strong>+ Nota Baharu</strong> untuk mula menulis.</p>
+      </div>
+
+      <div id="editor-wrapper" class="editor-wrapper hidden">
+        <div class="editor-toolbar">
+          <input
+            type="text"
+            id="note-title"
+            placeholder="Tajuk nota..."
+          />
+          <div class="toolbar-actions">
+            <select id="note-category">
+              <option value="Umum">Umum</option>
+              <option value="Belajar">Belajar</option>
+              <option value="Kerja">Kerja</option>
+              <option value="Peribadi">Peribadi</option>
+            </select>
+            <button id="btn-pin" class="btn-icon" title="Semat nota">📌</button>
+            <button id="btn-delete" class="btn-danger" title="Padam nota">Padam</button>
+          </div>
+        </div>
+
+        <textarea
+          id="note-content"
+          placeholder="Tulis nota anda di sini..."
+        ></textarea>
+
+        <div class="editor-footer">
+          <span id="save-status">Disimpan secara automatik</span>
+          <span id="note-timestamp"></span>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
